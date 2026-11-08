@@ -27,6 +27,26 @@
             }
         }
     },
+    "2100": {
+        "superfloppy": {
+            "title": "Modo Unlocked",
+            "desc": "Ajustes de reloj de CPU y GPU para FloppyKernel.",
+            "options": {
+                "1": {
+                    "label": "Activado (Overclock)",
+                    "desc": "CL1/CL2 = 2.951 GHz (OC), GPU = 949 MHz (OC), UV desactivado."
+                },
+                "2": {
+                    "label": "MegaFloppy (Overclock, riesgoso)",
+                    "desc": "CL1/CL2 = 3.003 GHz (OC), GPU = 949 MHz (OC), UV desactivado."
+                },
+                "3": {
+                    "label": "UltraFloppy (Overclock, riesgoso)",
+                    "desc": "CL1/CL2 = 3.207 GHz (OC), GPU = 949 MHz (OC), UV desactivado."
+                }
+            }
+        }
+    },
     "force_perm": {
         "title": "Forzar Permisivo",
         "desc": "Forzar modo SELinux Permisivo. Para desarrolladores."

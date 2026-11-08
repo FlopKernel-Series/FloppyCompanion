@@ -549,8 +549,9 @@
         const params = parseCmdline(cmdline);
         const kernelName = window.KERNEL_NAME || '';
         const is1280 = kernelName === 'Floppy1280';
+        const is2100 = kernelName === 'Floppy2100';
         const isTrinket = kernelName === 'FloppyTrinketMi';
-        const featureFamilyKey = is1280 ? '1280' : null;
+        const featureFamilyKey = is1280 ? '1280' : (is2100 ? '2100' : null);
 
         const unlockedRow = document.getElementById('monitor-unlocked-row');
         const emsRow = document.getElementById('monitor-ems-row');
@@ -560,11 +561,13 @@
         const disabledLabel = t('monitor.cpu.disabled');
         const offLabel = t('monitor.cpu.off');
 
-        const superfloppy = params.superfloppy;
+        const superfloppy = params.superfloppy !== undefined
+            ? params.superfloppy
+            : (is2100 && window.currentSuperfloppyMode !== undefined ? String(window.currentSuperfloppyMode) : undefined);
         const ems = params.ems_efficient;
         const noMsmBoost = params.no_msm_perf_boost;
 
-        const showUnlocked = superfloppy !== undefined || is1280;
+        const showUnlocked = superfloppy !== undefined || is1280 || is2100;
         const showEms = ems !== undefined || is1280;
         const showMsm = noMsmBoost !== undefined || isTrinket;
 

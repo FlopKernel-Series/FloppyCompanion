@@ -125,6 +125,33 @@
             "patch_mode": "kernel_tokens",
             "features": [
                 {
+                    "key": "superfloppy",
+                    "title": "Unlocked Mode",
+                    "type": "select",
+                    "desc": "CPU and GPU clock tweaks for FloppyKernel.",
+                    "options": [
+                        {
+                            "val": "1",
+                            "label": "Enabled (Overclock)",
+                            "desc": "CL1/CL2 = 2.951 GHz (OC), GPU = 949 MHz (OC), UV disabled.",
+                            "experimental": false
+                        },
+                        {
+                            "val": "2",
+                            "label": "MegaFloppy (Overclock, risky)",
+                            "desc": "CL1/CL2 = 3.003 GHz (OC), GPU = 949 MHz (OC), UV disabled.",
+                            "experimental": true
+                        },
+                        {
+                            "val": "3",
+                            "label": "UltraFloppy (Overclock, risky)",
+                            "desc": "CL1/CL2 = 3.207 GHz (OC), GPU = 949 MHz (OC), UV disabled.",
+                            "experimental": true
+                        }
+                    ],
+                    "save": true
+                },
+                {
                     "key": "uname_bpf_spoof",
                     "title": "Uname Spoofing for BPF",
                     "type": "select",
