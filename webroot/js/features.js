@@ -14,6 +14,7 @@ let currentDeviceFamily = null; // State for schema selection (set during init)
 let currentLiveFeatures = {}; // Live values from runtime sources like fkfeatctl
 let featuresLoaded = false; // Whether the current family has already rendered content
 let loadedDeviceFamily = null; // Device family for the currently rendered content
+let loadedMaliVersions = null; // Loaded mali_kbase_<ver> modules from lsmod
 
 // --- Backend Communication ---
 
@@ -95,6 +96,7 @@ async function loadFeatures() {
     pendingChanges = {};
     currentLiveFeatures = {};
     featuresLoaded = false;
+    loadedMaliVersions = null;
 
     try {
         // Load Feature Definitions
@@ -191,6 +193,19 @@ async function loadFeatures() {
             document.dispatchEvent(new CustomEvent('superfloppyModeChanged', {
                 detail: { mode: window.currentSuperfloppyMode, source: 'load' }
             }));
+        }
+
+        if (schema.some(f => f.key === 'mali.version')) {
+            const lsmodOut = await exec('lsmod 2>/dev/null || true');
+            const matches = new Set();
+            const re = /^mali_kbase_([a-z0-9_]+)\b/gm;
+            let m;
+            while ((m = re.exec(lsmodOut || '')) !== null) {
+                matches.add(m[1]);
+            }
+            if (matches.size > 0) {
+                loadedMaliVersions = matches;
+            }
         }
 
         renderFeatures(schema, procCmdline);
@@ -403,9 +418,12 @@ function renderFeatures(schema, procCmdline) {
                 ];
 
             // Filter options
-            const visibleOptions = optionsWithDisabled.filter(opt =>
-                showExperimental || !opt.experimental || (opt.val === currentVal)
-            );
+            const visibleOptions = optionsWithDisabled.filter(opt => {
+                if (item.key === 'mali.version' && loadedMaliVersions && !loadedMaliVersions.has(String(opt.val))) {
+                    return false;
+                }
+                return showExperimental || !opt.experimental || (opt.val === currentVal);
+            });
 
             const optionsHtml = visibleOptions.map(opt => {
                 const isSelected = (currentVal === opt.val);
